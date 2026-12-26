@@ -1,20 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "@tanstack/react-router";
-import { useNavigate } from "react-router-dom";
 import { getPost } from "../services/post";
+import type { Post } from "../services/post";
 import { ArrowLeft } from "lucide-react";
 
 export default function BlogDetail() {
   const { id } = useParams({ from: "/blog/$id" });
-  const navigate = useNavigate();
-
-  console.log("BlogDetail component rendered with id:", id); // Debugging log
-
   const {
     data: post,
     isLoading,
     isError,
-  } = useQuery({
+  } = useQuery<Post>({
     queryKey: ["post", id],
     queryFn: () => getPost(id),
   });

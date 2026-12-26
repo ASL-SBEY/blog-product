@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
-import { createPost } from "../services/post";
+import { createPost, type CreatePostInput } from "../services/post";
 
 export default function CreateBlog() {
   const [title, setTitle] = useState("");
@@ -22,16 +22,18 @@ export default function CreateBlog() {
     },
   });
 
-  function handleSubmit(event) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    mutation.mutate({
+    const post: CreatePostInput = {
       title,
       content,
       excerpt: content.slice(0, 150),
       author: "ASL-SBEY",
       createdAt: new Date().toISOString().slice(0, 10),
-    });
+    };
+
+    mutation.mutate(post);
   }
 
   return (

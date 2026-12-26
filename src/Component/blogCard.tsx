@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import type { Post } from "../services/post";
 
-export default function BlogCard({ post }) {
+interface BlogCardProps {
+  post: Post;
+}
+
+export default function BlogCard({ post }: BlogCardProps) {
   const excerpt =
     post.excerpt ||
     post.content?.slice(0, 150) ||

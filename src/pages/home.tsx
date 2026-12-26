@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getPosts } from "../services/post";
 import BlogCard from "../Component/blogCard";
+import type { Post } from "../services/post";
 
 export default function Home() {
   const {
@@ -9,7 +10,7 @@ export default function Home() {
     isError,
     error,
     refetch,
-  } = useQuery({
+  } = useQuery<Post[]>({
     queryKey: ["posts"],
     queryFn: getPosts,
   });
@@ -19,10 +20,13 @@ export default function Home() {
   }
 
   if (isError) {
+    const message =
+      error instanceof Error ? error.message : "An unexpected error occurred.";
+
     return (
       <div className="error-message">
         <h2>Unable to load posts</h2>
-        <p>{error.message}</p>
+        <p>{message}</p>
         <button onClick={() => refetch()}>Try again</button>
       </div>
     );
